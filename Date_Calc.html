@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Календарный калькулятор</title>
+    <style>
+        .calculator {
+            max-width: 300px;
+            margin: 0 auto;
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+        .display {
+            background-color: #f0f0f0;
+            padding: 10px;
+            text-align: right;
+            margin-bottom: 10px;
+        }
+        .button {
+            width: 60px;
+            height: 60px;
+            font-size: 16px;
+            margin: 5px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .clear {
+            background-color: #f44336;
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <div class="display" id="display">Сегодня</div>
+        <div class="buttons">
+            <button onclick="addDays(1)">+1 день</button>
+            <button onclick="addDays(7)">+7 дней</button>
+            <button onclick="addDays(30)">+30 дней</div>
+            <button onclick="clearDisplay()">C</button>
+        </div>
+    </div>
+
+    <script>
+        function addDays(days) {
+            const today = new Date(document.getElementById('display').textContent);
+            today.setDate(today.getDate() + days);
+            document.getElementById('display').textContent = today.toLocaleDateString();
+        }
+
+        function clearDisplay() {
+            document.getElementById('display').textContent = 'Сегодня';
+        }
+    </script>
+</body>
+</html>
